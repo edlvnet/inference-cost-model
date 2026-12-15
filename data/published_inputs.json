@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "as_of": "2026-12-15",
+    "note": "Every figure here was read from the cited primary source. Rates and prices rot: re-check before republishing.",
+    "license": "MIT (code) / CC BY 4.0 (data compilation)"
+  },
+  "serving": [
+    {
+      "system": "8x B200",
+      "model": "gpt-oss-120b",
+      "latency_profile": "MLPerf Server limit",
+      "gpus": 8,
+      "gpu_hour_usd": 6.69,
+      "gpu_hour_as_of": "2026-10-24",
+      "tokens_per_second": 87444,
+      "source": "MLPerf Inference v6.1 results (https://mlcommons.org/2026/09/mlperf-inference-v6-1-results/), rental rate and arithmetic per https://rillor.com/insights/self-hosted-llm-vs-api-cost"
+    },
+    {
+      "system": "8x B200",
+      "model": "gpt-oss-120b",
+      "latency_profile": "MLPerf Interactive limit",
+      "gpus": 8,
+      "gpu_hour_usd": 6.69,
+      "gpu_hour_as_of": "2026-10-24",
+      "tokens_per_second": 13155,
+      "source": "Same MLPerf v6.1 release, tighter latency limit; arithmetic per https://rillor.com/insights/self-hosted-llm-vs-api-cost"
+    }
+  ],
+  "capex": [
+    {
+      "company": "Amazon",
+      "line_item": "Purchases of property and equipment",
+      "period": "3 months ended 2026-09-30",
+      "usd_millions": 77259,
+      "prior_year_usd_millions": 35095,
+      "filed": "2026-10-30",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+    },
+    {
+      "company": "Microsoft",
+      "line_item": "Additions to property and equipment",
+      "period": "3 months ended 2026-09-30",
+      "usd_millions": 39367,
+      "prior_year_usd_millions": 19394,
+      "filed": "2026-10-28",
+      "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+    },
+    {
+      "company": "Alphabet",
+      "line_item": "Purchases of property and equipment",
+      "period": "9 months ended 2026-09-30",
+      "usd_millions": 131953,
+      "prior_year_usd_millions": 63596,
+      "filed": "2026-10-29",
+      "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
+    },
+    {
+      "company": "Meta",
+      "line_item": "Purchases of property and equipment",
+      "period": "9 months ended 2026-09-30",
+      "usd_millions": 83055,
+      "prior_year_usd_millions": 48308,
+      "filed": "2026-10-22",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+      "note": "Do not sum these four into one 'quarterly' total: two are 3-month figures, two are 9-month."
+    }
+  ],
+  "price_decline": [
+    {
+      "claim": "GPT-3.5-level capability: $20 -> $0.07 per 1M tokens, Nov 2022 -> Oct 2024 (280x)",
+      "source": "Stanford HAI, AI Index 2025 (https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts)"
+    },
+    {
+      "claim": "9x-900x per year depending on task; ~47% per quarter at fixed performance",
+      "source": "Epoch AI (https://epoch.ai/data-insights/llm-inference-price-trends, https://epoch.ai/publications/the-plunging-price-of-thought)"
+    }
+  ],
+  "utilization": [
+    {
+      "claim": "Hyperscaler fleets average 10-50% utilization",
+      "source": "SOSP 2026, UT Austin (https://ut-sysml.ece.utexas.edu/publications/prints/sosp2026_sinha.pdf)"
+    },
+    {
+      "claim": "Kubernetes GPU fleets: 5% average sustained useful utilization pre-optimization (AKS 2%, EKS 5%, GKE 6%)",
+      "source": "Cast AI, 2026 State of Kubernetes Optimization (https://cast.ai/blog/increase-gpu-utilization-kubernetes)",
+      "caveat": "vendor survey of Kubernetes fleets, not a hardware measurement"
+    },
+    {
+      "claim": "Same serving work measured at $0.086-$0.363 per 1M tokens across hardware configurations",
+      "source": "ACM 2025 (https://dl.acm.org/doi/full/10.1145/3775043.3775047)"
+    },
+    {
+      "claim": "Cost-aware autoscaling saved >80% of GPU cost vs static provisioning; a CPU-side fix produced >3x requests/sec on identical replicas",
+      "source": "Databricks engineering (https://www.databricks.com/blog/reliable-llm-inference-scale)"
+    }
+  ]
+}
